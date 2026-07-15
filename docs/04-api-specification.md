@@ -255,6 +255,13 @@ login (see [02-architecture.md §4.2](02-architecture.md)).
 | POST | `/chat/sessions/{id}/escalate` | C/guest | Force-escalate to human support |
 | GET | `/chat/sessions` | E/M/A | List sessions (support queue), filter `?escalated=true` |
 
+**POST `/chat/sessions`**
+Response `200` (resource id field is `id`, consistent with every other create endpoint in this API
+— not `sessionId`):
+```json
+{ "id": "uuid", "startedAt": "2026-07-15T16:44:31Z" }
+```
+
 **POST `/chat/sessions/{id}/messages`**
 Request:
 ```json

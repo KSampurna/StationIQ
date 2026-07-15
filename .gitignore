@@ -1,0 +1,11 @@
+# Local dev database/services (see README "Quickstart without Docker")
+.devdb/
+
+# Environment files (copy from .env.example)
+.env
+.env.*.local
+
+# OS/editor cruft
+.DS_Store
+Thumbs.db
+*.swp

@@ -1,0 +1,109 @@
+/*
+ * StationIQ design tokens.
+ * Extracted 1:1 from the approved wireframe mockup
+ * (scratchpad/stationiq-wireframes.html) — do not invent new colors/fonts here,
+ * only add new tokens following the same naming pattern.
+ *
+ * Theme resolution order: OS preference (prefers-color-scheme) is the default,
+ * a manual `data-theme` attribute on <html> overrides it in either direction.
+ */
+
+:root {
+  --bg: #f1f2ed;
+  --surface: #ffffff;
+  --surface-2: #f7f7f3;
+  --ink: #1c2333;
+  --ink-soft: #565f78;
+  --border: #dbd9d0;
+  --accent: #3457d5;
+  --accent-ink: #ffffff;
+  --accent-2: #e8823c;
+  --success: #2f7a4f;
+  --success-bg: #e5f3ea;
+  --warning: #a06a12;
+  --warning-bg: #faf0dd;
+  --danger: #c53030;
+  --danger-bg: #fbe7e7;
+  --shadow: 0 1px 2px rgba(28, 35, 51, 0.06), 0 8px 24px -12px rgba(28, 35, 51, 0.18);
+  --radius: 10px;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-body: -apple-system, "Segoe UI", ui-sans-serif, system-ui, Roboto, Helvetica, Arial,
+    sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12141d;
+    --surface: #1b1e2b;
+    --surface-2: #1f2333;
+    --ink: #e9e7df;
+    --ink-soft: #a3a8bd;
+    --border: #2c3044;
+    --accent: #7c95ff;
+    --accent-ink: #10142a;
+    --accent-2: #f0a968;
+    --success: #6cc794;
+    --success-bg: #17301f;
+    --warning: #e0b256;
+    --warning-bg: #332a12;
+    --danger: #f1908f;
+    --danger-bg: #3a1c1c;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 28px -14px rgba(0, 0, 0, 0.6);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #12141d;
+  --surface: #1b1e2b;
+  --surface-2: #1f2333;
+  --ink: #e9e7df;
+  --ink-soft: #a3a8bd;
+  --border: #2c3044;
+  --accent: #7c95ff;
+  --accent-ink: #10142a;
+  --accent-2: #f0a968;
+  --success: #6cc794;
+  --success-bg: #17301f;
+  --warning: #e0b256;
+  --warning-bg: #332a12;
+  --danger: #f1908f;
+  --danger-bg: #3a1c1c;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 28px -14px rgba(0, 0, 0, 0.6);
+}
+
+:root[data-theme="light"] {
+  --bg: #f1f2ed;
+  --surface: #ffffff;
+  --surface-2: #f7f7f3;
+  --ink: #1c2333;
+  --ink-soft: #565f78;
+  --border: #dbd9d0;
+  --accent: #3457d5;
+  --accent-ink: #ffffff;
+  --accent-2: #e8823c;
+  --success: #2f7a4f;
+  --success-bg: #e5f3ea;
+  --warning: #a06a12;
+  --warning-bg: #faf0dd;
+  --danger: #c53030;
+  --danger-bg: #fbe7e7;
+  --shadow: 0 1px 2px rgba(28, 35, 51, 0.06), 0 8px 24px -12px rgba(28, 35, 51, 0.18);
+}
+
+/* Status pill tokens used by order-status badges (admin) beyond the base success/warning/danger set */
+:root {
+  --status-shipped-bg: #e2e8ff;
+  --status-shipped-ink: var(--accent);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --status-shipped-bg: #232a4d;
+  }
+}
+:root[data-theme="dark"] {
+  --status-shipped-bg: #232a4d;
+}
+:root[data-theme="light"] {
+  --status-shipped-bg: #e2e8ff;
+}

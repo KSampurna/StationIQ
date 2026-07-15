@@ -1,0 +1,41 @@
+version: "3.9"
+
+# Overlay for production: `docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d`
+# Assumes Postgres/Redis are managed services in real production (see docs/08-deployment.md §5);
+# the postgres/redis/minio services below are only kept for single-host deployments.
+
+services:
+  postgres:
+    restart: unless-stopped
+    ports: []  # do not expose to the host in prod
+
+  redis:
+    restart: unless-stopped
+    ports: []
+
+  minio:
+    restart: unless-stopped
+
+  backend:
+    restart: unless-stopped
+    volumes: []
+    command: sh -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 4"
+    ports: []
+
+  frontend:
+    restart: unless-stopped
+    volumes: []
+    build:
+      context: ./frontend
+      dockerfile: ../infra/docker/frontend.Dockerfile
+      target: runner
+    command: npm run start
+    ports: []
+
+  nginx:
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./infra/docker/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./infra/docker/nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./infra/tls:/etc/nginx/tls:ro

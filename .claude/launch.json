@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "frontend-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "frontend", "run", "dev"],
+      "port": 3000
+    },
+    {
+      "name": "backend-dev",
+      "runtimeExecutable": "C:\\work\\Github-Projects\\StationIQ\\backend\\dev-server.bat",
+      "runtimeArgs": [],
+      "port": 8000
+    }
+  ]
+}
